@@ -9,8 +9,8 @@ export type LinkItem = {
 };
 
 export const profile = {
-  name: "김개발",
-  bio: "풀스택 개발자 | 요즘에는 AI 개발에 관심이 많아요",
+  name: "유현서",
+  bio: "완벽 조합! 김솔아와 유원상의 사랑스러운 2세",
   image: "/profile.jpg",
 };
 
