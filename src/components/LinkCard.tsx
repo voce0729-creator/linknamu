@@ -2,20 +2,25 @@
 
 import type { LinkItem } from "@/data/profile";
 
-export default function LinkCard({ link }: { link: LinkItem }) {
-  // sendBeacon은 페이지를 떠나도 전송되므로 링크 이동을 지연시키지 않습니다.
-  const recordClick = () => {
-    navigator.sendBeacon(`/api/clicks/${encodeURIComponent(link.id)}`);
-  };
+type LinkCardProps = {
+  link: LinkItem;
+  count: number;
+  onRecordClick: () => void;
+};
 
+export default function LinkCard({
+  link,
+  count,
+  onRecordClick,
+}: LinkCardProps) {
   return (
     <a
       href={link.url}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={recordClick}
+      onClick={onRecordClick}
       onAuxClick={(event) => {
-        if (event.button === 1) recordClick();
+        if (event.button === 1) onRecordClick();
       }}
       className="glass glass-interactive group flex items-center justify-between gap-4 rounded-3xl px-6 py-5 hover:-translate-y-0.5 motion-reduce:transform-none"
     >
@@ -27,8 +32,14 @@ export default function LinkCard({ link }: { link: LinkItem }) {
           </span>
         )}
       </span>
-      <span aria-hidden="true" className="text-stone-400 transition-colors duration-300 group-hover:text-orange-700 dark:group-hover:text-orange-300">
-        ↗
+      <span className="flex shrink-0 items-center gap-2.5">
+        <span className="text-xs tabular-nums text-stone-600 dark:text-stone-300">
+          <span className="sr-only">클릭 수 </span>
+          {count.toLocaleString("ko-KR")}회
+        </span>
+        <span aria-hidden="true" className="text-stone-400 transition-colors duration-300 group-hover:text-orange-700 dark:group-hover:text-orange-300">
+          ↗
+        </span>
       </span>
     </a>
   );

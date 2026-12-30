@@ -1,10 +1,9 @@
 import { NextResponse } from "next/server";
 import { links } from "@/data/profile";
+import type { ClickDoc } from "@/lib/clicks";
 import { getDb } from "@/lib/mongodb";
 
 export const runtime = "nodejs";
-
-type ClickDoc = { _id: string; count: number; updatedAt: Date };
 
 export async function POST(
   _request: Request,
